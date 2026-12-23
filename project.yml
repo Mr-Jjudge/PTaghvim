@@ -1,0 +1,22 @@
+name: Taghvim
+options: {bundleIdPrefix: com.example, deploymentTarget: {iOS: "17.0"}}
+targets:
+  Taghvim:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    info:
+      path: App/Info.plist
+      properties: {CFBundleDisplayName: تقویم, UILaunchScreen: {}, CFBundleDevelopmentRegion: fa}
+    settings: {PRODUCT_BUNDLE_IDENTIFIER: com.example.taghvim}
+    dependencies: [{target: TaghvimWidget}]
+  TaghvimWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: تقویم
+        NSExtension: {NSExtensionPointIdentifier: com.apple.widgetkit-extension}
+    settings: {PRODUCT_BUNDLE_IDENTIFIER: com.example.taghvim.widget}
