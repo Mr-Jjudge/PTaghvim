@@ -54,5 +54,5 @@ jobs:
         with:
           name: result
           path: |
-            screen.png screen-dark.png
+            screen.png, screen-dark.png
             build.log
