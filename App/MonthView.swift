@@ -33,7 +33,7 @@ struct MonthView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(selected.text(.persian, "EEEE d MMMM y")).font(.headline)
                         Text(selected.text(.gregorian))
-                        Text(selected.text(.islamicUmmAlQura))
+                        Text(IranLunar.text(selected))
                         ForEach(Occasions.on(selected), id: \.self) {
                             Text($0.title).foregroundStyle($0.holiday ? .red : .primary)
                         }
