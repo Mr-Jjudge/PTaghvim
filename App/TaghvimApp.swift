@@ -16,9 +16,11 @@ struct TaghvimApp: App {
             TabView {
                 MonthView().tabItem { Label("تقویم", systemImage: "calendar") }
                 ConverterView().tabItem { Label("تبدیل تاریخ", systemImage: "arrow.left.arrow.right") }
+                MemorialsView().tabItem { Label("تاریخ‌های من", systemImage: "heart.text.square") }
                 RemindersView().tabItem { Label("یادآورها", systemImage: "bell") }
             }
             .tint(accent)
+            .task { await Memorial.reschedule() }
             .environment(\.font, .app(17))
             .preferredColorScheme(theme == "dark" ? .dark : theme == "light" ? .light : nil)
             .environment(\.layoutDirection, .rightToLeft)

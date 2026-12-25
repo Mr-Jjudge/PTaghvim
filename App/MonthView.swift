@@ -3,6 +3,7 @@ import SwiftUI
 struct MonthView: View {
     @State private var selected = Date()
     @AppStorage("theme") private var theme = "system"
+    @AppStorage("memorials") private var memorials = Data()
     private let cal = Calendar.shamsi
     private var start: Date { cal.dateInterval(of: .month, for: selected)!.start }
     private var length: Int { cal.range(of: .day, in: .month, for: start)!.count }
@@ -79,6 +80,12 @@ struct MonthView: View {
                 Text(selected.text(.persian, "EEEE d MMMM y")).font(.app(17))
                 Text("\(IranLunar.text(selected))  |  \(selected.text(.gregorian))")
                     .font(.app(15)).foregroundStyle(.secondary)
+            }
+            ForEach(Memorial.load(memorials).filter { $0.matches(selected) }) { item in
+                card {
+                    Text(item.title)
+                    Text(item.kind).font(.app(12)).foregroundStyle(accent)
+                }
             }
             ForEach(Occasions.on(selected), id: \.self) { item in
                 card {
