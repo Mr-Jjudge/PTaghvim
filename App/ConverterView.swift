@@ -17,11 +17,11 @@ struct ConverterView: View {
             if source == .ghamari {
                 Picker("ماه", selection: $month) {
                     ForEach(IranLunar.starts.indices, id: \.self) { i in
-                        Text("\(IranLunar.names[IranLunar.starts[i].1 - 1]) \(String(IranLunar.starts[i].0))")
+                        Text("\(IranLunar.names[IranLunar.starts[i].1 - 1]) \(IranLunar.starts[i].0.formatted(.number.grouping(.never).locale(Locale(identifier: "fa_IR"))))")
                     }
                 }
                 Picker("روز", selection: $day) {
-                    ForEach(1...IranLunar.length(month), id: \.self) { Text("\($0)") }
+                    ForEach(1...IranLunar.length(month), id: \.self) { Text($0.formatted(.number.locale(Locale(identifier: "fa_IR")))) }
                 }
             } else {
                 DatePicker("تاریخ", selection: $date, displayedComponents: .date)

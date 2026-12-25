@@ -13,7 +13,7 @@ extension Date {
     func text(_ id: Calendar.Identifier, _ format: String = "d MMMM y") -> String {
         let f = DateFormatter()
         f.calendar = Calendar(identifier: id)
-        f.locale = Locale(identifier: id == .gregorian ? "en_GB" : "fa_IR")
+        f.locale = Locale(identifier: "fa_IR") // اعداد فارسی
         f.dateFormat = format
         return f.string(from: self)
     }
@@ -85,3 +85,7 @@ let accent = Color(UIColor { traits in
         ? UIColor(red: 0.30, green: 0.75, blue: 0.80, alpha: 1)
         : UIColor(red: 0.05, green: 0.45, blue: 0.50, alpha: 1)
 })
+
+extension Font {
+    static func app(_ size: CGFloat) -> Font { .custom("Vazirmatn-Medium", size: size) }
+}

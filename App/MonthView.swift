@@ -27,7 +27,7 @@ struct MonthView: View {
                 header
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7), spacing: 6) {
                     ForEach(["ش", "ی", "د", "س", "چ", "پ", "ج"], id: \.self) {
-                        Text($0).font(.caption).foregroundStyle(.secondary)
+                        Text($0).font(.app(12)).foregroundStyle(.secondary)
                     }
                     ForEach(Array(days.enumerated()), id: \.offset) { _, day in
                         if let day { cell(day) } else { Color.clear.frame(height: 48) }
@@ -50,12 +50,12 @@ struct MonthView: View {
                 Button { move(-1) } label: { Image(systemName: "chevron.backward").frame(width: 44, height: 44) }
                     .accessibilityLabel("ماه قبل")
                 Spacer()
-                Text(start.text(.persian, "MMMM y")).font(.title.bold())
+                Text(start.text(.persian, "MMMM y")).font(.app(28))
                 Spacer()
                 Button { move(1) } label: { Image(systemName: "chevron.forward").frame(width: 44, height: 44) }
                     .accessibilityLabel("ماه بعد")
             }
-            Text(subtitle).font(.footnote).foregroundStyle(.secondary)
+            Text(subtitle).font(.app(13)).foregroundStyle(.secondary)
             HStack {
                 Button("امروز") { selected = Date() }.buttonStyle(.bordered)
                 Spacer()
@@ -76,15 +76,15 @@ struct MonthView: View {
     private var details: some View {
         VStack(spacing: 10) {
             card {
-                Text(selected.text(.persian, "EEEE d MMMM y")).font(.headline)
+                Text(selected.text(.persian, "EEEE d MMMM y")).font(.app(17))
                 Text("\(IranLunar.text(selected))  |  \(selected.text(.gregorian))")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(.app(15)).foregroundStyle(.secondary)
             }
             ForEach(Occasions.on(selected), id: \.self) { item in
                 card {
                     Text(item.title)
                     if item.holiday {
-                        Text("تعطیل").font(.caption.bold()).foregroundStyle(.red)
+                        Text("تعطیل").font(.app(12)).foregroundStyle(.red)
                     }
                 }
             }
@@ -105,8 +105,8 @@ struct MonthView: View {
         let isSelected = cal.isDate(day, inSameDayAs: selected)
         return Button { selected = day } label: {
             VStack(spacing: 2) {
-                Text(day.text(.persian, "d")).font(.title3)
-                Text(day.text(.gregorian, "d")).font(.caption2).opacity(0.6)
+                Text(day.text(.persian, "d")).font(.app(20))
+                Text(day.text(.gregorian, "d")).font(.app(11)).opacity(0.6)
             }
             .frame(maxWidth: .infinity, minHeight: 48)
             .foregroundStyle(isSelected ? .white : holiday ? .red : .primary)

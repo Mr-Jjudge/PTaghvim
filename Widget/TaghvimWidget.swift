@@ -20,19 +20,20 @@ struct DayView: View {
         Group {
             if family == .accessoryRectangular {
                 VStack(alignment: .leading) {
-                    Text(entry.date.text(.persian, "EEEE d MMMM")).bold()
+                    Text(entry.date.text(.persian, "EEEE d MMMM"))
                     Text(Occasions.on(entry.date).first?.title ?? entry.date.text(.gregorian))
                 }
             } else {
                 VStack {
                     Text(entry.date.text(.persian, "EEEE"))
-                    Text(entry.date.text(.persian, "d")).font(.system(size: 52, weight: .bold)).foregroundStyle(accent)
+                    Text(entry.date.text(.persian, "d")).font(.app(52)).foregroundStyle(accent)
                     Text(entry.date.text(.persian, "MMMM y"))
-                    Text(entry.date.text(.gregorian)).font(.caption2).foregroundStyle(.secondary)
+                    Text(entry.date.text(.gregorian)).font(.app(11)).foregroundStyle(.secondary)
                 }
             }
         }
         .environment(\.layoutDirection, .rightToLeft)
+        .environment(\.font, .app(15))
         .containerBackground(.background, for: .widget)
     }
 }
