@@ -7,8 +7,8 @@ targets:
     sources: [App, Shared]
     info:
       path: App/Info.plist
-      properties: {CFBundleDisplayName: تقویم, UILaunchScreen: {}, CFBundleDevelopmentRegion: fa}
-    settings: {PRODUCT_BUNDLE_IDENTIFIER: com.example.taghvim}
+      properties: {CFBundleDisplayName: ماهک, UILaunchScreen: {}, CFBundleDevelopmentRegion: fa}
+    settings: {PRODUCT_BUNDLE_IDENTIFIER: com.example.taghvim, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon}
     dependencies: [{target: TaghvimWidget}]
   TaghvimWidget:
     type: app-extension
@@ -17,6 +17,6 @@ targets:
     info:
       path: Widget/Info.plist
       properties:
-        CFBundleDisplayName: تقویم
+        CFBundleDisplayName: ماهک
         NSExtension: {NSExtensionPointIdentifier: com.apple.widgetkit-extension}
     settings: {PRODUCT_BUNDLE_IDENTIFIER: com.example.taghvim.widget}
