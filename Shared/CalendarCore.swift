@@ -79,4 +79,9 @@ enum Occasions {
     }
 }
 
-let accent = Color(red: 0.05, green: 0.45, blue: 0.50) // فیروزه‌ای
+// فیروزه‌ای؛ در حالت شب روشن‌تر
+let accent = Color(UIColor { traits in
+    traits.userInterfaceStyle == .dark
+        ? UIColor(red: 0.30, green: 0.75, blue: 0.80, alpha: 1)
+        : UIColor(red: 0.05, green: 0.45, blue: 0.50, alpha: 1)
+})
